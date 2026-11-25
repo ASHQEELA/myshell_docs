@@ -986,6 +986,15 @@
           <div class="subs"><a class="sub" href="#prompt-themes" data-id="prompt-themes" data-text="themes">Themes</a>
           </div>
         </div>
+        <div class="nitem" data-sec="tools"><a class="top-link" href="#tools" data-id="tools"
+            data-text="system tools">System tools</a>
+          <div class="subs"><a class="sub" href="#tools-startup-file-and-scripts"
+              data-id="tools-startup-file-and-scripts" data-text="startup file and scripts">Startup file and
+              scripts</a><a class="sub" href="#tools-processes" data-id="tools-processes"
+              data-text="processes">Processes</a><a class="sub" href="#tools-editor" data-id="tools-editor"
+              data-text="editor">Editor</a><a class="sub" href="#tools-scheduler" data-id="tools-scheduler"
+              data-text="scheduler">Scheduler</a></div>
+        </div>
         <div class="nitem" data-sec="pip"><a class="top-link" href="#pip" data-id="pip" data-text="pip, the guide">Pip,
             the guide</a>
           <div class="subs"><a class="sub" href="#pip-lessons" data-id="pip-lessons" data-text="lessons">Lessons</a>
@@ -1050,8 +1059,7 @@ pip install myshell-py</code></pre>
         </div>
         <p class="note">The package is <code>myshell-py</code>. It installs two commands, <code>myshell</code> and
           <code>myshell-py</code>. After <code>uv tool install</code> or <code>pip install</code>, type
-          <code>myshell</code> to start.
-        </p>
+          <code>myshell</code> to start.</p>
         <h3 id="install-run-from-a-clone">Run from a clone</h3>
         <div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button>
           <pre><code>python shell.py                  interactive shell
@@ -1065,8 +1073,7 @@ uv run myshell                   uses pyproject.toml</code></pre>
         <h3 id="install-optional-line-editor">Optional line editor</h3>
         <p>If <code>prompt_toolkit</code> is installed and you are on a real terminal, you get Ctrl+R history search,
           grey suggestions and syntax colors. Without it the shell uses plain <code>input()</code> and readline. Set
-          <code>MYSHELL_EDITOR=basic</code> to choose the plain prompt yourself.
-        </p>
+          <code>MYSHELL_EDITOR=basic</code> to choose the plain prompt yourself.</p>
         <div class="pager"><a class="prev" href="#overview"><small>Previous</small>Overview</a><a class="next"
             href="#first-steps"><small>Next</small>First steps</a></div>
       </section>
@@ -1134,8 +1141,7 @@ file.txt file.md 1 2 3
           </table>
         </div>
         <p>Blocks work on one line or across several. At the prompt the shell asks for more lines (prompt
-          <code>PS2</code>) until the block is closed.
-        </p>
+          <code>PS2</code>) until the block is closed.</p>
         <div class="pager"><a class="prev" href="#first-steps"><small>Previous</small>First steps</a><a class="next"
             href="#quoting"><small>Next</small>Quoting and variables</a></div>
       </section>
@@ -1245,8 +1251,7 @@ file.txt file.md 1 2 3
               <tr>
                 <td><code>${X/old/new}</code></td>
                 <td>Replace the first match. <code>//</code> replaces all, <code>/#</code> anchors to the start,
-                  <code>/%</code> to the end.
-                </td>
+                  <code>/%</code> to the end.</td>
               </tr>
               <tr>
                 <td><code>${X:off:len}</code></td>
@@ -1351,8 +1356,7 @@ esac</code></pre>
           <li><code>break N</code> and <code>continue N</code> leave or skip N loop levels.</li>
           <li>A bare <code>for x; do ... done</code> loops over <code>"$@"</code>.</li>
           <li><code>case</code> patterns use <code>*</code>, <code>?</code> and <code>[a-z]</code>, joined with
-            <code>|</code>. Quoted characters match literally.
-          </li>
+            <code>|</code>. Quoted characters match literally.</li>
           <li><code>test</code> and <code>[ ]</code> check files (<code>-e -f -d -r -w</code>), strings
             (<code>-z -n = !=</code>) and numbers (<code>-eq -lt</code> and friends), with <code>!</code>.</li>
         </ul>
@@ -1461,6 +1465,26 @@ total 4 5</code></pre>
                 <td>List the color themes, switch to one and remember it, or go back to the default.</td>
               </tr>
               <tr>
+                <td><code>ps [-e]</code></td>
+                <td>List your shell's processes, or every process with <code>-e</code>. Works on Windows too.</td>
+              </tr>
+              <tr>
+                <td><code>top [-n N] [-d SEC] [-s cpu|mem|pid]</code></td>
+                <td>A live process list. Ctrl+C stops it.</td>
+              </tr>
+              <tr>
+                <td><code>kill [-SIGNAL] PID|%JOB</code></td>
+                <td>Stop a process or a job. <code>kill -l</code> lists signals.</td>
+              </tr>
+              <tr>
+                <td><code>edit FILE</code></td>
+                <td>A small text editor. <code>^S</code> saves, <code>^X</code> exits, <code>^W</code> finds.</td>
+              </tr>
+              <tr>
+                <td><code>cron  at</code></td>
+                <td>Scheduled tasks. See System tools.</td>
+              </tr>
+              <tr>
                 <td><code>type name</code></td>
                 <td>Describe a name.</td>
               </tr>
@@ -1483,8 +1507,7 @@ total 4 5</code></pre>
               <tr>
                 <td><code>trap 'cmd' SIG...  trap - SIG  trap -l</code></td>
                 <td>Run a command on <code>EXIT</code>, <code>INT</code>, <code>TERM</code>, <code>HUP</code>,
-                  <code>USR1</code> or <code>USR2</code>.
-                </td>
+                  <code>USR1</code> or <code>USR2</code>.</td>
               </tr>
               <tr>
                 <td><code>shift  local  return</code></td>
@@ -1794,14 +1817,85 @@ SLOW_COMMAND_SECS=5</code></pre>
           <li>Put <code>theme forest</code> in <code>~/.myshellrc</code> to choose it in a startup file.</li>
         </ul>
         <div class="pager"><a class="prev" href="#interactive"><small>Previous</small>Interactive use</a><a class="next"
+            href="#tools"><small>Next</small>System tools</a></div>
+      </section>
+      <section id="tools">
+        <h2>System tools</h2>
+        <p>These commands make myshell feel like a small operating system. They work on Linux, macOS and Windows.</p>
+        <h3 id="tools-startup-file-and-scripts">Startup file and scripts</h3>
+        <ul>
+          <li><code>~/.myshellrc</code> runs when the shell starts. Put aliases, <code>PATH</code> and
+            <code>theme</code> there.</li>
+          <li><code>myshell --norc</code> skips it. <code>myshell --rcfile FILE</code> or <code>MYSHELLRC=FILE</code>
+            reads another file.</li>
+          <li><code>myshell script.msh a b</code> runs a file. <code>$0</code> is the file name, <code>$1</code> is
+            <code>a</code>, <code>$#</code> is 2. A first line starting with <code>#!</code> is ignored.</li>
+          <li>A syntax error names the file and the line.</li>
+        </ul>
+        <h3 id="tools-processes">Processes</h3>
+        <ul>
+          <li><code>ps</code> shows your shell and its children. <code>ps -e</code> shows everything.</li>
+          <li><code>top -n 1</code> prints one frame. <code>top</code> alone refreshes every second until Ctrl+C.</li>
+          <li><code>kill PID</code> sends SIGTERM. <code>kill -9 PID</code> or <code>kill -KILL PID</code> forces it.
+            <code>kill %1</code> stops job 1. On Windows every signal ends the process.</li>
+        </ul>
+        <h3 id="tools-editor">Editor</h3>
+        <p><code>edit notes.txt</code> opens a full-screen editor. It creates the file when you save. <code>nano</code>
+          runs the same editor when your system has none.</p>
+        <div class="tbl ">
+          <table>
+            <thead>
+              <tr>
+                <th>Key</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>^S</code></td>
+                <td>Save</td>
+              </tr>
+              <tr>
+                <td><code>^X</code></td>
+                <td>Exit. With unsaved changes, press it twice to discard.</td>
+              </tr>
+              <tr>
+                <td><code>^W  ^N</code></td>
+                <td>Find, then find the next match</td>
+              </tr>
+              <tr>
+                <td><code>^G</code></td>
+                <td>Go to a line</td>
+              </tr>
+              <tr>
+                <td><code>^Z  ^Y</code></td>
+                <td>Undo and redo</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 id="tools-scheduler">Scheduler</h3>
+        <p>Tasks run in the background while a myshell window is open. Nothing runs while no myshell is open. Output
+          goes to <code>~/.myshell_cron.log</code>.</p>
+        <pre><code>cron add '*/5 * * * *' echo hi     # every 5 minutes
+cron add '0 9 * * 1-5' backup.msh  # weekdays at 09:00
+cron                               # list tasks with the next run
+cron check '30 4 1,15 * *'         # test a schedule
+cron log                           # show the output
+cron rm 1                          # remove task 1
+at 17:30 echo hi                   # once, at 17:30
+at +10m echo hi                    # in 10 minutes
+at -l                              # list waiting tasks</code></pre>
+        <p>Quote the schedule so the shell does not expand the stars. <code>MYSHELL_NOCRON=1</code> turns the background
+          checks off.</p>
+        <div class="pager"><a class="prev" href="#prompt"><small>Previous</small>Prompt escapes</a><a class="next"
             href="#pip"><small>Next</small>Pip, the guide</a></div>
       </section>
       <section id="pip">
         <h2>Pip, the guide</h2>
         <p>Pip is a small character who lives in the shell. Pip greets you at startup with a tip (real terminals only)
           and explains mistakes: a mistyped command gets <em>Did you mean ...?</em>, and an unclosed quote,
-          <code>$(</code> or block gets a plain explanation.
-        </p>
+          <code>$(</code> or block gets a plain explanation.</p>
         <div class="tbl ">
           <table>
             <thead>
@@ -1847,7 +1941,7 @@ SLOW_COMMAND_SECS=5</code></pre>
         <p>In a lesson, each step shows a command. Press Enter to run it, <code>s</code> to skip, <code>q</code> to
           stop. Finishing a lesson records it in <code>~/.myshell_progress.json</code>. Scripts, <code>-c</code> and
           piped input never show Pip.</p>
-        <div class="pager"><a class="prev" href="#prompt"><small>Previous</small>Prompt escapes</a><a class="next"
+        <div class="pager"><a class="prev" href="#tools"><small>Previous</small>System tools</a><a class="next"
             href="#architecture"><small>Next</small>How it works</a></div>
       </section>
       <section id="architecture">
@@ -1924,6 +2018,10 @@ flowchart LR
                 <td>Color themes for the prompt, the editor and Pip.</td>
               </tr>
               <tr>
+                <td><code>procs.py  textedit.py  sched.py</code></td>
+                <td>ps, top, kill, the editor, cron and at.</td>
+              </tr>
+              <tr>
                 <td><code>guide.py  quiz.py  progress.py</code></td>
                 <td>Pip.</td>
               </tr>
@@ -1938,8 +2036,7 @@ flowchart LR
         <p>On Linux and macOS the executor forks, connects pipes and manages process groups. Without fork (Windows) it
           uses <code>subprocess</code>. A pipeline with built-in commands there runs in memory, one stage after another.
           <code>$(...)</code> runs in the same process with output sent to a temporary file, then restores the folder
-          and variables.
-        </p>
+          and variables.</p>
         <div class="pager"><a class="prev" href="#pip"><small>Previous</small>Pip, the guide</a><a class="next"
             href="#develop"><small>Next</small>Develop and release</a></div>
       </section>
@@ -1964,8 +2061,7 @@ uv publish    # needs a PyPI token or trusted publishing</code></pre>
           trusted publishing. First add the repository as a trusted publisher on pypi.org (project
           <code>myshell-py</code>, workflow <code>release.yml</code>, environment <code>pypi</code>). Bump
           <code>version</code> in <code>pyproject.toml</code> before each release. The command stays
-          <code>myshell</code>.
-        </p>
+          <code>myshell</code>.</p>
         <h3 id="develop-environment-variables">Environment variables</h3>
         <div class="tbl ">
           <table>
@@ -2012,15 +2108,12 @@ uv publish    # needs a PyPI token or trusted publishing</code></pre>
           <li>Only file descriptors 0, 1 and 2 are redirected.</li>
           <li>Here-documents do not work inside multi-line <code>if</code>, loop and function blocks.</li>
           <li>Pipes, redirects and <code>&amp;</code> after <code>fi</code>, <code>done</code>, <code>esac</code> or
-            <code>}</code> are errors. So <code>cmd | while read x; do ...; done</code> does not work yet.
-          </li>
+            <code>}</code> are errors. So <code>cmd | while read x; do ...; done</code> does not work yet.</li>
           <li>Function bodies must be <code>{ ...; }</code> groups. There are no arrays, <code>eval</code>,
-            <code>select</code> or <code>[[ ]]</code>.
-          </li>
+            <code>select</code> or <code>[[ ]]</code>.</li>
           <li><code>test</code> has no <code>-a</code>, <code>-o</code> or parentheses.</li>
           <li>On Windows there is no job control. <code>&amp;</code> runs in the foreground, and <code>fg</code>,
-            <code>bg</code> and <code>wait</code> are unavailable.
-          </li>
+            <code>bg</code> and <code>wait</code> are unavailable.</li>
           <li>Signal traps run at the next command boundary, not in the middle of a command.</li>
         </ul>
         <div class="pager"><a class="prev" href="#develop"><small>Previous</small>Develop and release</a><span></span>
@@ -2256,11 +2349,9 @@ uv publish    # needs a PyPI token or trusted publishing</code></pre>
       if (theme) theme.addEventListener("click", function () { setTimeout(function () { if (!running) still(); }, 0); });
       if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () { if (!running) still(); });
       still();
-      clock = 6;  // start with the boxes already turned a little
+      clock = 6;
       update();
     })();
   </script>
-
   </body>
-
 </html>
