@@ -162,7 +162,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 <div class="mbanner" id="mbanner" hidden><span>On a phone?</span> <a id="mlink" href="mobile.html">Open the mobile version</a><button id="mclose" type="button" aria-label="Dismiss">&times;</button></div>
 <header class="top">
   <button class="tool menu-btn" id="menu" type="button" aria-controls="sidenav" aria-expanded="false">Menu</button>
-  <div class="brand"><span>$</span> myshell</div><span class="ver">0.18.0</span>
+  <div class="brand"><span>$</span> myshell</div><span class="ver">0.18.1</span>
   <div class="spacer"></div>
   <a class="tool" href="https://github.com/ASHQEELA/myshell" target="_blank" rel="noopener">GitHub</a>
   <button class="tool" id="theme" type="button">Theme</button>
@@ -534,7 +534,7 @@ uv run --extra dev pytest</code></pre></div>
 <h3 id="develop-release">Release</h3>
 <div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code>uv build      # dist/*.whl and dist/*.tar.gz
 uv publish    # needs a PyPI token or trusted publishing</code></pre></div>
-<p>Pushing a tag such as <code>v0.18.0</code> runs three workflows: <code>release.yml</code> publishes to PyPI with trusted publishing, <code>executables.yml</code> builds the single files, and <code>packages.yml</code> updates the Scoop bucket and the Homebrew tap (it needs a <code>PACKAGES_TOKEN</code> secret). First add the repository as a trusted publisher on pypi.org (owner <code>ASHQEELA</code>, repository <code>myshell</code>, project <code>myshell-py</code>, workflow <code>release.yml</code>, environment <code>pypi</code>). Bump <code>version</code> in <code>pyproject.toml</code> before each release. The command stays <code>myshell</code>.</p>
+<p>Pushing a tag such as <code>v0.18.1</code> runs three workflows: <code>release.yml</code> publishes to PyPI with trusted publishing, <code>executables.yml</code> builds the single files, and <code>packages.yml</code> updates the Scoop bucket and the Homebrew tap (it needs a <code>PACKAGES_TOKEN</code> secret). First add the repository as a trusted publisher on pypi.org (owner <code>ASHQEELA</code>, repository <code>myshell</code>, project <code>myshell-py</code>, workflow <code>release.yml</code>, environment <code>pypi</code>). Bump <code>version</code> in <code>pyproject.toml</code> before each release. The command stays <code>myshell</code>.</p>
 <h3 id="develop-environment-variables">Environment variables</h3>
 <div class="tbl "><table><thead><tr><th>Variable</th><th>Effect</th></tr></thead><tbody><tr><td><code>MYSHELL_EDITOR</code></td><td><code>basic</code> uses the plain prompt. <code>fancy</code> forces the prompt_toolkit editor.</td></tr><tr><td><code>MYSHELL_PORTABLE</code></td><td><code>1</code> always uses the built-in ls, cat and the rest.</td></tr><tr><td><code>SLOW_COMMAND_SECS</code></td><td>Seconds before <code>took ...</code> is shown. <code>off</code> or <code>0</code> disables it.</td></tr><tr><td><code>GUIDE</code></td><td><code>off</code> hides Pip.</td></tr><tr><td><code>MYSHELL_THEME</code></td><td>Theme name to use at start. Wins over the saved choice.</td></tr><tr><td><code>NO_COLOR</code></td><td>Any value turns colors off.</td></tr></tbody></table></div>
 <div class="pager"><a class="prev" href="#architecture"><small>Previous</small>How it works</a><a class="next" href="#limits"><small>Next</small>Limits</a></div></section><section id="limits"><h2>Limits</h2>
