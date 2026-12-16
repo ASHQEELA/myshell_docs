@@ -162,7 +162,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 <div class="mbanner" id="mbanner" hidden><span>On a phone?</span> <a id="mlink" href="mobile.html">Open the mobile version</a><button id="mclose" type="button" aria-label="Dismiss">&times;</button></div>
 <header class="top">
   <button class="tool menu-btn" id="menu" type="button" aria-controls="sidenav" aria-expanded="false">Menu</button>
-  <div class="brand"><span>$</span> myshell</div><span class="ver">0.26.1</span>
+  <div class="brand"><span>$</span> myshell</div><span class="ver">0.27.2</span>
   <div class="spacer"></div>
   <a class="tool" href="https://github.com/ASHQEELA/myshell" target="_blank" rel="noopener">GitHub</a>
   <button class="tool" id="theme" type="button">Theme</button>
@@ -545,16 +545,16 @@ uv run --extra dev pytest</code></pre></div>
 <h3 id="develop-release">Release</h3>
 <div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code>uv build      # dist/*.whl and dist/*.tar.gz
 uv publish    # needs a PyPI token or trusted publishing</code></pre></div>
-<p>Pushing a tag such as <code>v0.26.1</code> runs three workflows: <code>release.yml</code> publishes to PyPI with trusted publishing, <code>executables.yml</code> builds the single files, and <code>packages.yml</code> updates the Scoop bucket and the Homebrew tap (it needs a <code>PACKAGES_TOKEN</code> secret). First add the repository as a trusted publisher on pypi.org (owner <code>ASHQEELA</code>, repository <code>myshell</code>, project <code>myshell-py</code>, workflow <code>release.yml</code>, environment <code>pypi</code>). Bump <code>version</code> in <code>pyproject.toml</code> before each release. The command stays <code>myshell</code>.</p>
+<p>Pushing a tag such as <code>v0.27.2</code> runs three workflows: <code>release.yml</code> publishes to PyPI with trusted publishing, <code>executables.yml</code> builds the single files, and <code>packages.yml</code> updates the Scoop bucket and the Homebrew tap (it needs a <code>PACKAGES_TOKEN</code> secret). First add the repository as a trusted publisher on pypi.org (owner <code>ASHQEELA</code>, repository <code>myshell</code>, project <code>myshell-py</code>, workflow <code>release.yml</code>, environment <code>pypi</code>). Bump <code>version</code> in <code>pyproject.toml</code> before each release. The command stays <code>myshell</code>.</p>
 <h3 id="develop-environment-variables">Environment variables</h3>
 <div class="tbl "><table><thead><tr><th>Variable</th><th>Effect</th></tr></thead><tbody><tr><td><code>MYSHELL_EDITOR</code></td><td><code>basic</code> uses the plain prompt. <code>fancy</code> forces the prompt_toolkit editor.</td></tr><tr><td><code>MYSHELL_PORTABLE</code></td><td><code>1</code> always uses the built-in ls, cat and the rest.</td></tr><tr><td><code>SLOW_COMMAND_SECS</code></td><td>Seconds before <code>took ...</code> is shown. <code>off</code> or <code>0</code> disables it.</td></tr><tr><td><code>GUIDE</code></td><td><code>off</code> hides Pip.</td></tr><tr><td><code>MYSHELL_THEME</code></td><td>Theme name to use at start. Wins over the saved choice.</td></tr><tr><td><code>MYSHELL_FRESH</code></td><td><code>1</code> ignores the saved tabs for this start.</td></tr><tr><td><code>MYSHELL_HOME</code></td><td>Folder for the session file and other state. Default <code>~/.myshell</code>.</td></tr><tr><td><code>NO_COLOR</code></td><td>Any value turns colors off.</td></tr></tbody></table></div>
 <div class="pager"><a class="prev" href="#architecture"><small>Previous</small>How it works</a><a class="next" href="#limits"><small>Next</small>Limits</a></div></section><section id="limits"><h2>Limits</h2>
-<p>A suite of 101 scripts runs through bash and myshell and compares output and exit code. 91 match. Run it with <code>python tests/compat/run.py</code>. The gaps are arrays and <code>declare -A</code>, <code>&lt;(...)</code>, <code>[[ ]]</code>, <code>for ((...))</code>, <code>eval</code>, a pipe into <code>while</code>, and a redirect after a <code>{ }</code> group.</p>
+<p>A suite of 101 scripts runs through bash and myshell and compares output and exit code. 97 match. Run it with <code>python tests/compat/run.py</code>. The gaps are arrays, <code>declare -A</code> and <code>&lt;(...)</code>.</p>
 <ul>
 <li>Only file descriptors 0, 1 and 2 are redirected.</li>
 <li>Here-documents do not work inside multi-line <code>if</code>, loop and function blocks.</li>
-<li>Pipes, redirects and <code>&amp;</code> after <code>fi</code>, <code>done</code>, <code>esac</code> or <code>}</code> are errors. So <code>cmd | while read x; do ...; done</code> does not work yet.</li>
-<li>Function bodies must be <code>{ ...; }</code> groups. There are no arrays, <code>eval</code>, <code>select</code> or <code>[[ ]]</code>.</li>
+<li>A pipe or a redirect after <code>fi</code>, <code>done</code>, <code>esac</code> or <code>}</code> works. The block runs in a subshell when it is in a pipe, so <code>cmd | while read x; do n=1; done</code> does not change <code>n</code> in your shell, as in bash. <code>&amp;</code> after a block is an error.</li>
+<li>Function bodies must be <code>{ ...; }</code> groups. There are no arrays, <code>select</code> or <code>&lt;(...)</code>.</li>
 <li><code>test</code> has no <code>-a</code>, <code>-o</code> or parentheses.</li>
 <li>On Windows there is no job control. <code>&amp;</code> runs in the foreground, and <code>fg</code>, <code>bg</code> and <code>wait</code> are unavailable.</li>
 <li>Signal traps run at the next command boundary, not in the middle of a command.</li>
