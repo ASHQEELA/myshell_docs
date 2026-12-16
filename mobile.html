@@ -334,9 +334,11 @@ at -l                              # list waiting tasks</code></pre>
 <li><b>Tab list.</b> Tab shows all matches in a list. Tab and the arrows walk through it.</li>
 <li><b>Mouse.</b> Click a panel to focus it, click a file twice to open it, use the wheel to scroll. Hold Shift to select text. The palette action Mouse on or off turns it off.</li>
 <li><b>Theme picker.</b> Moving through the list previews each theme. Enter keeps it. Esc puts the old one back.</li>
-<li><b>Tabs.</b> Each tab is its own shell with its own folder and history. A new tab starts in the folder you are in.</li>
+<li><b>Tabs.</b> Each tab is its own shell with its own folder and history. A new tab starts in the folder you are in. Hover a tab to see the <code>⋯</code> menu: rename, move left or right, close the others, reset widths, split. Drag a tab to reorder it, drag its last column to resize it, or middle click to close it. <code>Alt+W</code> and <code>Alt+N</code> widen and narrow the open tab.</li>
+<li><b>Split view.</b> <code>Alt+S</code> shows two tabs side by side. Click a pane to pick it. <code>Alt+Left</code> and <code>Alt+Right</code> swap the panes. A program opens in the pane you are in. Press <code>Alt+S</code> again to close the split.</li>
+<li><b>Session restore.</b> The tabs, folders, widths, names, split and active tab come back on the next start. They live in <code>~/.myshell/session.json</code>. Set <code>MYSHELL_FRESH=1</code> to start clean once.</li>
 <li><b>Header.</b> The clock, CPU and memory show at the right, with a small graph of the CPU.</li>
-<li><b>Programs.</b> Ten small programs open in the screen. See <a href="#programs">Small programs</a>.</li>
+<li><b>Programs.</b> Nineteen small programs open in the screen. See <a href="#programs">Small programs</a>.</li>
 <li><b>Pip tips.</b> The footer explains pipes, redirects, open quotes and a few commands while you type.</li>
 </ul>
 <h3 id="tui-first-start">First start</h3>
@@ -351,13 +353,13 @@ at -l                              # list waiting tasks</code></pre>
 <li>To see why a Windows run misbehaves, set <code>MYSHELL_RPC_LOG</code> to a file name. The engine writes its requests and errors there.</li>
 </ul>
 <div class="pager"><a class="prev" href="#tools"><small>Previous</small>System tools</a><a class="next" href="#programs"><small>Next</small>Small programs</a></div></section><section id="programs" data-title="Small programs"><h2>Small programs</h2>
-<p>Seventeen programs open inside the full-screen app. Type the name, or open the palette with <code>Ctrl+K</code>. Press <code>Esc</code> to close one and <code>F1</code> for its keys.</p>
+<p>Nineteen programs open inside the full-screen app. Type the name, or open the palette with <code>Ctrl+K</code>. Press <code>Esc</code> to close one and <code>F1</code> for its keys.</p>
 <h3 id="programs-draw">draw</h3>
 <p>A pixel canvas. Pick a color, paint with the mouse or keys, and save a PNG.</p>
 <p><img src="assets/screens/draw.png" alt="The draw program" loading="lazy" style="max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)"></p>
 <div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code>draw [FILE.png]</code></pre></div>
 <h3 id="programs-code">code</h3>
-<p>A code editor with color, line numbers and search. Open a file from the file panel or by name.</p>
+<p>A code editor with color, line numbers and search. Open a file from the file panel or by name. In a markdown file, <code>Ctrl+P</code> shows the rendered text beside the editor.</p>
 <p><img src="assets/screens/code.png" alt="The code program" loading="lazy" style="max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)"></p>
 <div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code>code FILE</code></pre></div>
 <h3 id="programs-mail">mail</h3>
@@ -410,9 +412,18 @@ hosts run web uptime
 hosts cp web FILE :/tmp/
 hosts test web</code></pre></div>
 <h3 id="programs-sim">sim</h3>
-<p>A lite packet tracer. Add PCs, switches and routers with <code>a</code>, link them with <code>l</code> and press <code>Enter</code> on a device to configure it. Routers and switches use Cisco-style commands such as <code>enable</code>, <code>configure terminal</code>, <code>interface gi0/0</code>, <code>ip address</code>, <code>no shutdown</code>, <code>ip route</code>, <code>vlan</code> and <code>show ip route</code>. <code>?</code> lists commands and <code>Tab</code> completes. PCs use <code>ip 10.0.0.2/24 10.0.0.1</code>, <code>ipconfig</code>, <code>ping</code> and <code>tracert</code>. Press <code>p</code> to ping between devices and <code>e</code> to step through each packet. <code>o</code> opens four example labs with goals. <code>w</code> saves. Maps live in <code>~/.myshell/sim</code>.</p>
+<p>A lite packet tracer. Add PCs, switches and routers with <code>a</code>, link them with <code>l</code> and press <code>Enter</code> on a device to configure it. Routers and switches use Cisco-style commands such as <code>enable</code>, <code>configure terminal</code>, <code>interface gi0/0</code>, <code>ip address</code>, <code>no shutdown</code>, <code>ip route</code>, <code>vlan</code> and <code>show ip route</code>. <code>?</code> lists commands and <code>Tab</code> completes. PCs use <code>ip 10.0.0.2/24 10.0.0.1</code>, <code>ipconfig</code>, <code>ping</code> and <code>tracert</code>. Press <code>p</code> to ping between devices and <code>e</code> to step through each packet. <code>o</code> opens four example labs with goals. <code>w</code> saves. Maps live in <code>~/.myshell/sim</code>. <code>t</code> lists every frame of the last ping or traceroute and scrolls. <code>f</code> exports the map to a file you can share, and <code>i</code> imports one.</p>
 <p><img src="assets/screens/sim.png" alt="The sim program" loading="lazy" style="max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)"></p>
 <div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code>sim</code></pre></div>
+<h3 id="programs-diffview">diffview</h3>
+<p>Compare two text files side by side, or see what git changed. <code>diffview A B</code> (short form <code>dv</code>) shows removed lines on the left and added lines on the right, with line numbers. <code>diffview</code> alone shows the working tree against HEAD, one file at a time. <code>diffview --staged</code> shows staged changes and <code>diffview main</code> compares with a revision. <code>n</code> and <code>p</code> jump between changes, <code>[</code> and <code>]</code> switch file, <code>f</code> folds long unchanged runs and the arrows scroll.</p>
+<div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code>diffview old.txt new.txt
+diffview --staged</code></pre></div>
+<h3 id="programs-serve">serve</h3>
+<p>Share a folder over HTTP and watch each request arrive. The default port is 8000, and the next free port is used if it is taken. Only your computer reaches it. <code>--lan</code> or the <code>l</code> key opens it to your network and shows a warning. Folders show a file list, <code>index.html</code> is served when present, and range requests work. Dotfiles stay hidden until you add <code>--hidden</code> or press <code>h</code>. <code>c</code> copies the address, <code>x</code> clears the log and <code>Esc</code> stops the server.</p>
+<div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code>serve
+serve ./site -p 9000
+serve --lan</code></pre></div>
 <h3 id="programs-db">db</h3>
 <p>Browse a SQLite file. It opens read-only. Tables show on the left with row counts, rows on the right. <code>Tab</code> moves between them, <code>/</code> runs SQL, <code>s</code> shows the schema, <code>e</code> saves CSV and <code>y</code> copies a cell. In the plain prompt, <code>db FILE</code> lists tables and <code>db FILE "select ..." --csv out.csv</code> saves a query.</p>
 <p><img src="assets/screens/db.png" alt="The db program" loading="lazy" style="max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)"></p>
@@ -498,10 +509,11 @@ uv run --extra dev pytest</code></pre></div>
 <h3 id="develop-release">Release</h3>
 <div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code>uv build      # dist/*.whl and dist/*.tar.gz
 uv publish    # needs a PyPI token or trusted publishing</code></pre></div>
-<p>Pushing a tag such as <code>v0.18.2</code> runs three workflows: <code>release.yml</code> publishes to PyPI with trusted publishing, <code>executables.yml</code> builds the single files, and <code>packages.yml</code> updates the Scoop bucket and the Homebrew tap (it needs a <code>PACKAGES_TOKEN</code> secret). First add the repository as a trusted publisher on pypi.org (owner <code>ASHQEELA</code>, repository <code>myshell</code>, project <code>myshell-py</code>, workflow <code>release.yml</code>, environment <code>pypi</code>). Bump <code>version</code> in <code>pyproject.toml</code> before each release. The command stays <code>myshell</code>.</p>
+<p>Pushing a tag such as <code>v0.26.1</code> runs three workflows: <code>release.yml</code> publishes to PyPI with trusted publishing, <code>executables.yml</code> builds the single files, and <code>packages.yml</code> updates the Scoop bucket and the Homebrew tap (it needs a <code>PACKAGES_TOKEN</code> secret). First add the repository as a trusted publisher on pypi.org (owner <code>ASHQEELA</code>, repository <code>myshell</code>, project <code>myshell-py</code>, workflow <code>release.yml</code>, environment <code>pypi</code>). Bump <code>version</code> in <code>pyproject.toml</code> before each release. The command stays <code>myshell</code>.</p>
 <h3 id="develop-environment-variables">Environment variables</h3>
-<div class="tbl "><table><thead><tr><th>Variable</th><th>Effect</th></tr></thead><tbody><tr><td><code>MYSHELL_EDITOR</code></td><td><code>basic</code> uses the plain prompt. <code>fancy</code> forces the prompt_toolkit editor.</td></tr><tr><td><code>MYSHELL_PORTABLE</code></td><td><code>1</code> always uses the built-in ls, cat and the rest.</td></tr><tr><td><code>SLOW_COMMAND_SECS</code></td><td>Seconds before <code>took ...</code> is shown. <code>off</code> or <code>0</code> disables it.</td></tr><tr><td><code>GUIDE</code></td><td><code>off</code> hides Pip.</td></tr><tr><td><code>MYSHELL_THEME</code></td><td>Theme name to use at start. Wins over the saved choice.</td></tr><tr><td><code>NO_COLOR</code></td><td>Any value turns colors off.</td></tr></tbody></table></div>
+<div class="tbl "><table><thead><tr><th>Variable</th><th>Effect</th></tr></thead><tbody><tr><td><code>MYSHELL_EDITOR</code></td><td><code>basic</code> uses the plain prompt. <code>fancy</code> forces the prompt_toolkit editor.</td></tr><tr><td><code>MYSHELL_PORTABLE</code></td><td><code>1</code> always uses the built-in ls, cat and the rest.</td></tr><tr><td><code>SLOW_COMMAND_SECS</code></td><td>Seconds before <code>took ...</code> is shown. <code>off</code> or <code>0</code> disables it.</td></tr><tr><td><code>GUIDE</code></td><td><code>off</code> hides Pip.</td></tr><tr><td><code>MYSHELL_THEME</code></td><td>Theme name to use at start. Wins over the saved choice.</td></tr><tr><td><code>MYSHELL_FRESH</code></td><td><code>1</code> ignores the saved tabs for this start.</td></tr><tr><td><code>MYSHELL_HOME</code></td><td>Folder for the session file and other state. Default <code>~/.myshell</code>.</td></tr><tr><td><code>NO_COLOR</code></td><td>Any value turns colors off.</td></tr></tbody></table></div>
 <div class="pager"><a class="prev" href="#architecture"><small>Previous</small>How it works</a><a class="next" href="#limits"><small>Next</small>Limits</a></div></section><section id="limits" data-title="Limits"><h2>Limits</h2>
+<p>A suite of 101 scripts runs through bash and myshell and compares output and exit code. 91 match. Run it with <code>python tests/compat/run.py</code>. The gaps are arrays and <code>declare -A</code>, <code>&lt;(...)</code>, <code>[[ ]]</code>, <code>for ((...))</code>, <code>eval</code>, a pipe into <code>while</code>, and a redirect after a <code>{ }</code> group.</p>
 <ul>
 <li>Only file descriptors 0, 1 and 2 are redirected.</li>
 <li>Here-documents do not work inside multi-line <code>if</code>, loop and function blocks.</li>
