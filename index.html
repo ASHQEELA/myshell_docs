@@ -162,7 +162,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 <div class="mbanner" id="mbanner" hidden><span>On a phone?</span> <a id="mlink" href="mobile.html">Open the mobile version</a><button id="mclose" type="button" aria-label="Dismiss">&times;</button></div>
 <header class="top">
   <button class="tool menu-btn" id="menu" type="button" aria-controls="sidenav" aria-expanded="false">Menu</button>
-  <div class="brand"><span>$</span> myshell</div><span class="ver">0.27.2</span>
+  <div class="brand"><span>$</span> myshell</div><span class="ver">0.28.0</span>
   <div class="spacer"></div>
   <a class="tool" href="https://github.com/ASHQEELA/myshell" target="_blank" rel="noopener">GitHub</a>
   <button class="tool" id="theme" type="button">Theme</button>
@@ -249,6 +249,18 @@ echo {01..03}          # 01 02 03
 echo {1..10..4}        # 1 5 9
 mkdir -p proj/{src,docs,tests}</code></pre></div>
 <p>Quoted braces stay literal, and assignments do not expand braces.</p>
+<h3 id="expansion-arrays">Arrays and process substitution</h3>
+<div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code>a=(x "two words" z)
+a+=(w); a[7]=q
+echo ${a[1]} ${a[-1]} ${#a[@]} ${!a[@]}
+for i in "${a[@]}"; do echo "[$i]"; done
+
+declare -A m=([x]=1)
+m[y]=2
+echo ${m[y]} ${!m[@]}
+
+diff &lt;(sort a.txt) &lt;(sort b.txt)</code></pre></div>
+<p><code>"${a[@]}"</code> gives one word per element. <code>${a[*]}</code> joins them. <code>${a[@]:1:2}</code> slices and <code>${a[@]/x/y}</code> replaces in each element. <code>declare -p a</code> prints the array. <code>&lt;(command)</code> runs the command to the end and gives its output as a temp file name. The file is removed at exit.</p>
 <div class="pager"><a class="prev" href="#quoting"><small>Previous</small>Quoting and variables</a><a class="next" href="#redirection"><small>Next</small>Redirection</a></div></section><section id="redirection"><h2>Redirection</h2>
 <div class="tbl "><table><thead><tr><th>Syntax</th><th>Effect</th></tr></thead><tbody><tr><td><code>&gt; file  &gt;&gt; file</code></td><td>Write or append standard output.</td></tr><tr><td><code>&lt; file</code></td><td>Read standard input from a file.</td></tr><tr><td><code>2&gt; file  2&gt;&gt; file</code></td><td>Write or append standard error.</td></tr><tr><td><code>&amp;&gt; file  &amp;&gt;&gt; file</code></td><td>Both output and error.</td></tr><tr><td><code>2&gt;&amp;1  1&gt;&amp;2</code></td><td>Join one stream to the other. Applied left to right.</td></tr><tr><td><code>&lt;&lt;&lt; 'text'</code></td><td>A here-string.</td></tr><tr><td><code>&lt;&lt;EOF</code></td><td>A here-document. <code>&lt;&lt;-EOF</code> strips leading tabs. <code>&lt;&lt;'EOF'</code> turns expansion off.</td></tr></tbody></table></div>
 <p>Only file descriptors 0, 1 and 2 are redirected.</p>
@@ -545,16 +557,16 @@ uv run --extra dev pytest</code></pre></div>
 <h3 id="develop-release">Release</h3>
 <div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code>uv build      # dist/*.whl and dist/*.tar.gz
 uv publish    # needs a PyPI token or trusted publishing</code></pre></div>
-<p>Pushing a tag such as <code>v0.27.2</code> runs three workflows: <code>release.yml</code> publishes to PyPI with trusted publishing, <code>executables.yml</code> builds the single files, and <code>packages.yml</code> updates the Scoop bucket and the Homebrew tap (it needs a <code>PACKAGES_TOKEN</code> secret). First add the repository as a trusted publisher on pypi.org (owner <code>ASHQEELA</code>, repository <code>myshell</code>, project <code>myshell-py</code>, workflow <code>release.yml</code>, environment <code>pypi</code>). Bump <code>version</code> in <code>pyproject.toml</code> before each release. The command stays <code>myshell</code>.</p>
+<p>Pushing a tag such as <code>v0.28.0</code> runs three workflows: <code>release.yml</code> publishes to PyPI with trusted publishing, <code>executables.yml</code> builds the single files, and <code>packages.yml</code> updates the Scoop bucket and the Homebrew tap (it needs a <code>PACKAGES_TOKEN</code> secret). First add the repository as a trusted publisher on pypi.org (owner <code>ASHQEELA</code>, repository <code>myshell</code>, project <code>myshell-py</code>, workflow <code>release.yml</code>, environment <code>pypi</code>). Bump <code>version</code> in <code>pyproject.toml</code> before each release. The command stays <code>myshell</code>.</p>
 <h3 id="develop-environment-variables">Environment variables</h3>
 <div class="tbl "><table><thead><tr><th>Variable</th><th>Effect</th></tr></thead><tbody><tr><td><code>MYSHELL_EDITOR</code></td><td><code>basic</code> uses the plain prompt. <code>fancy</code> forces the prompt_toolkit editor.</td></tr><tr><td><code>MYSHELL_PORTABLE</code></td><td><code>1</code> always uses the built-in ls, cat and the rest.</td></tr><tr><td><code>SLOW_COMMAND_SECS</code></td><td>Seconds before <code>took ...</code> is shown. <code>off</code> or <code>0</code> disables it.</td></tr><tr><td><code>GUIDE</code></td><td><code>off</code> hides Pip.</td></tr><tr><td><code>MYSHELL_THEME</code></td><td>Theme name to use at start. Wins over the saved choice.</td></tr><tr><td><code>MYSHELL_FRESH</code></td><td><code>1</code> ignores the saved tabs for this start.</td></tr><tr><td><code>MYSHELL_HOME</code></td><td>Folder for the session file and other state. Default <code>~/.myshell</code>.</td></tr><tr><td><code>NO_COLOR</code></td><td>Any value turns colors off.</td></tr></tbody></table></div>
 <div class="pager"><a class="prev" href="#architecture"><small>Previous</small>How it works</a><a class="next" href="#limits"><small>Next</small>Limits</a></div></section><section id="limits"><h2>Limits</h2>
-<p>A suite of 101 scripts runs through bash and myshell and compares output and exit code. 97 match. Run it with <code>python tests/compat/run.py</code>. The gaps are arrays, <code>declare -A</code> and <code>&lt;(...)</code>.</p>
+<p>A suite of 122 scripts runs through bash and myshell and compares output and exit code. All 122 match. Run it with <code>python tests/compat/run.py</code>. Not covered: <code>select</code>, coprocesses and many <code>shopt</code> options.</p>
 <ul>
 <li>Only file descriptors 0, 1 and 2 are redirected.</li>
 <li>Here-documents do not work inside multi-line <code>if</code>, loop and function blocks.</li>
 <li>A pipe or a redirect after <code>fi</code>, <code>done</code>, <code>esac</code> or <code>}</code> works. The block runs in a subshell when it is in a pipe, so <code>cmd | while read x; do n=1; done</code> does not change <code>n</code> in your shell, as in bash. <code>&amp;</code> after a block is an error.</li>
-<li>Function bodies must be <code>{ ...; }</code> groups. There are no arrays, <code>select</code> or <code>&lt;(...)</code>.</li>
+<li>Function bodies must be <code>{ ...; }</code> groups. There is no <code>select</code>. Arithmetic does not read array elements yet, and <code>read -a</code> is missing.</li>
 <li><code>test</code> has no <code>-a</code>, <code>-o</code> or parentheses.</li>
 <li>On Windows there is no job control. <code>&amp;</code> runs in the foreground, and <code>fg</code>, <code>bg</code> and <code>wait</code> are unavailable.</li>
 <li>Signal traps run at the next command boundary, not in the middle of a command.</li>
