@@ -1,0 +1,2042 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A Unix-style shell written in Python. Runs the same on Linux, macOS and Windows.">
+      
+      
+      
+        <link rel="canonical" href="https://ashqeela.github.io/myshell/programs.html">
+      
+      
+      
+      
+        <link rel="prev" href="./tui.html">
+      
+      
+        <link rel="next" href="./plugins.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="./assets/favicon.svg">
+      <meta name="generator" content="zensical-0.1.8">
+    
+    
+      
+        <title>Small programs - myshell</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="./assets/stylesheets/modern/main.537d608f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="./assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./index.html" title="myshell" class="md-header__button md-logo" aria-label="myshell" data-md-component="logo">
+      
+  <img src="./assets/favicon.svg" alt="myshell">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            myshell
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Small programs
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/ASHQEELA/myshell" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ASHQEELA/myshell
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./index.html" title="myshell" class="md-nav__button md-logo" aria-label="myshell" data-md-component="logo">
+      
+  <img src="./assets/favicon.svg" alt="myshell">
+
+    </a>
+    myshell
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ASHQEELA/myshell" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ASHQEELA/myshell
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Start
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Start
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./install.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Install and run
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./first-steps.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  First steps
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Language
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Language
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./commands.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Commands and operators
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./quoting.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quoting and variables
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./expansion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Parameter and brace expansion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./redirection.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Redirection
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./control.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Control flow
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./functions.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Functions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./builtins.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Builtin reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./portable.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Commands that work everywhere
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Using it
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Using it
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./interactive.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Interactive use
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./prompt.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Prompt escapes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./tools.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  System tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./tui.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Full-screen app
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Small programs
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="programs.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Small programs
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#programs-draw" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        draw
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        code
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-mail" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        mail
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        http
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        notes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-json" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        json
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-play" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        play
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-calc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        calc
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-timer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        timer
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-disk" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        disk
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-git" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        git
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-tail" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        tail and watch
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-hosts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        hosts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-sim" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        sim
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-diffview" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        diffview
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-serve" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        serve
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-db" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        db
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        tasks
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-snip" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        snip, archives and replace
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-procs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Process panel
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        docker
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-dotenv" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        dotenv and update
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        z and net
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./plugins.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plugins
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./pip.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pip, the guide
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Internals
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Internals
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./architecture.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How it works
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./develop.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Develop and release
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./limits.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Limits
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#programs-draw" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        draw
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        code
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-mail" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        mail
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        http
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        notes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-json" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        json
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-play" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        play
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-calc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        calc
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-timer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        timer
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-disk" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        disk
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-git" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        git
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-tail" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        tail and watch
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-hosts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        hosts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-sim" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        sim
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-diffview" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        diffview
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-serve" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        serve
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-db" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        db
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        tasks
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-snip" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        snip, archives and replace
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-procs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Process panel
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        docker
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-dotenv" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        dotenv and update
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#programs-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        z and net
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="./index.html" class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="./interactive.html" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Using it
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="small-programs">Small programs<a class="headerlink" href="#small-programs" title="Permanent link">&para;</a></h1>
+<p>Nineteen programs open inside the full-screen app. Type the name, or open the palette with <code>Ctrl+K</code>. Press <code>Esc</code> to close one and <code>F1</code> for its keys.</p>
+<h3 id="programs-draw">draw<a class="headerlink" href="#programs-draw" title="Permanent link">&para;</a></h3>
+<p>A pixel canvas. Pick a color, paint with the mouse or keys, and save a PNG.</p>
+<p><img alt="The draw program" src="assets/screens/draw.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>draw [FILE.png]
+</code></pre></div>
+<h3 id="programs-code">code<a class="headerlink" href="#programs-code" title="Permanent link">&para;</a></h3>
+<p>A code editor with color, line numbers and search. Open a file from the file panel or by name. In a markdown file, <code>Ctrl+P</code> shows the rendered text beside the editor.</p>
+<p><img alt="The code program" src="assets/screens/code.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>code FILE
+</code></pre></div>
+<h3 id="programs-mail">mail<a class="headerlink" href="#programs-mail" title="Permanent link">&para;</a></h3>
+<p>Read and send email over IMAP and SMTP. Set up an account once, then read in two panes.</p>
+<p><img alt="The mail program" src="assets/screens/mail.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>mail
+</code></pre></div>
+<h3 id="programs-http">http<a class="headerlink" href="#programs-http" title="Permanent link">&para;</a></h3>
+<p>Send requests and read the answer. Saved requests live in <code>~/.myshell/http.json</code>. The command form is <code>http GET URL</code>.</p>
+<p><img alt="The http program" src="assets/screens/http.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>http  or  http GET URL
+</code></pre></div>
+<h3 id="programs-notes">notes<a class="headerlink" href="#programs-notes" title="Permanent link">&para;</a></h3>
+<p>Short notes with tags and search. The command form is <code>notes add TEXT</code>.</p>
+<p><img alt="The notes program" src="assets/screens/notes.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>notes  or  notes add TEXT
+</code></pre></div>
+<h3 id="programs-json">json<a class="headerlink" href="#programs-json" title="Permanent link">&para;</a></h3>
+<p>Browse a JSON file as a tree. Open and close branches and copy a path.</p>
+<p><img alt="The json program" src="assets/screens/json.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>json FILE
+</code></pre></div>
+<h3 id="programs-play">play<a class="headerlink" href="#programs-play" title="Permanent link">&para;</a></h3>
+<p>Two small games: snake and 2048.</p>
+<p><img alt="The play program" src="assets/screens/play.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>play snake  or  play 2048
+</code></pre></div>
+<h3 id="programs-calc">calc<a class="headerlink" href="#programs-calc" title="Permanent link">&para;</a></h3>
+<p>A calculator with variables and history. <code>calc 2*(3+4)</code> prints the answer.</p>
+<p><img alt="The calc program" src="assets/screens/calc.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>calc  or  calc EXPR
+</code></pre></div>
+<h3 id="programs-timer">timer<a class="headerlink" href="#programs-timer" title="Permanent link">&para;</a></h3>
+<p>A countdown, a stopwatch and a pomodoro timer.</p>
+<p><img alt="The timer program" src="assets/screens/timer.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>timer
+</code></pre></div>
+<h3 id="programs-disk">disk<a class="headerlink" href="#programs-disk" title="Permanent link">&para;</a></h3>
+<p>See what takes space. Folders and files show biggest first with bars. <code>Enter</code> opens a folder, <code>Backspace</code> goes up, <code>s</code> sorts by size or name, <code>d</code> deletes after you confirm, and <code>y</code> copies the path. In the plain prompt, <code>disk PATH -n 30</code> prints the biggest items.</p>
+<p><img alt="The disk program" src="assets/screens/disk.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>disk [FOLDER]
+</code></pre></div>
+<h3 id="programs-git">git<a class="headerlink" href="#programs-git" title="Permanent link">&para;</a></h3>
+<p>Type <code>git</code> with no words. Three tabs: Status, Log and Branches. <code>Space</code> stages a file, <code>Right</code> opens its changes and <code>Space</code> stages one hunk. <code>c</code> commits, <code>p</code> pulls, <code>P</code> pushes, <code>x</code> discards after a question. Git with words still runs normal git.</p>
+<p><img alt="The git program" src="assets/screens/git.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>git  or  gitui
+</code></pre></div>
+<h3 id="programs-tail">tail and watch<a class="headerlink" href="#programs-tail" title="Permanent link">&para;</a></h3>
+<p><code>tail -f FILE</code> opens a live viewer with colors for errors and warnings, a filter, pause and scroll. <code>watch [-n SECONDS] COMMAND</code> reruns a command, lights up changed lines and changes speed with <code>+</code> and <code>-</code>. In the plain prompt both work as normal commands.</p>
+<p><img alt="The live tail viewer" src="assets/screens/tail.png" /></p>
+<p><img alt="The watch viewer" src="assets/screens/watch.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>tail -f app.log
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>watch -n 2 df
+</code></pre></div>
+<h3 id="programs-hosts">hosts<a class="headerlink" href="#programs-hosts" title="Permanent link">&para;</a></h3>
+<p>A saved list of servers. It also reads Host entries from <code>~/.ssh/config</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>hosts add web user@10.0.0.5
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>hosts connect web
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>hosts run web uptime
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>hosts cp web FILE :/tmp/
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>hosts test web
+</code></pre></div>
+<h3 id="programs-sim">sim<a class="headerlink" href="#programs-sim" title="Permanent link">&para;</a></h3>
+<p>A lite packet tracer. Add PCs, switches and routers with <code>a</code>, link them with <code>l</code> and press <code>Enter</code> on a device to configure it. Routers and switches use Cisco-style commands such as <code>enable</code>, <code>configure terminal</code>, <code>interface gi0/0</code>, <code>ip address</code>, <code>no shutdown</code>, <code>ip route</code>, <code>vlan</code> and <code>show ip route</code>. <code>?</code> lists commands and <code>Tab</code> completes. PCs use <code>ip 10.0.0.2/24 10.0.0.1</code>, <code>ipconfig</code>, <code>ping</code> and <code>tracert</code>. Press <code>p</code> to ping between devices and <code>e</code> to step through each packet. <code>o</code> opens four example labs with goals. <code>w</code> saves. Maps live in <code>~/.myshell/sim</code>. <code>t</code> lists every frame of the last ping or traceroute and scrolls. <code>f</code> exports the map to a file you can share, and <code>i</code> imports one.</p>
+<p><img alt="The sim program" src="assets/screens/sim.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>sim
+</code></pre></div>
+<h3 id="programs-diffview">diffview<a class="headerlink" href="#programs-diffview" title="Permanent link">&para;</a></h3>
+<p>Compare two text files side by side, or see what git changed. <code>diffview A B</code> (short form <code>dv</code>) shows removed lines on the left and added lines on the right, with line numbers. <code>diffview</code> alone shows the working tree against HEAD, one file at a time. <code>diffview --staged</code> shows staged changes and <code>diffview main</code> compares with a revision. <code>n</code> and <code>p</code> jump between changes, <code>[</code> and <code>]</code> switch file, <code>f</code> folds long unchanged runs and the arrows scroll.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>diffview old.txt new.txt
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>diffview --staged
+</code></pre></div>
+<h3 id="programs-serve">serve<a class="headerlink" href="#programs-serve" title="Permanent link">&para;</a></h3>
+<p>Share a folder over HTTP and watch each request arrive. The default port is 8000, and the next free port is used if it is taken. Only your computer reaches it. <code>--lan</code> or the <code>l</code> key opens it to your network and shows a warning. Folders show a file list, <code>index.html</code> is served when present, and range requests work. Dotfiles stay hidden until you add <code>--hidden</code> or press <code>h</code>. <code>c</code> copies the address, <code>x</code> clears the log and <code>Esc</code> stops the server.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>serve
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>serve ./site -p 9000
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>serve --lan
+</code></pre></div>
+<h3 id="programs-db">db<a class="headerlink" href="#programs-db" title="Permanent link">&para;</a></h3>
+<p>Browse a SQLite file. It opens read-only. Tables show on the left with row counts, rows on the right. <code>Tab</code> moves between them, <code>/</code> runs SQL, <code>s</code> shows the schema, <code>e</code> saves CSV and <code>y</code> copies a cell. In the plain prompt, <code>db FILE</code> lists tables and <code>db FILE "select ..." --csv out.csv</code> saves a query.</p>
+<p><img alt="The db program" src="assets/screens/db.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>db FILE.db
+</code></pre></div>
+<h3 id="programs-tasks">tasks<a class="headerlink" href="#programs-tasks" title="Permanent link">&para;</a></h3>
+<p>Lists what the folder can run, from <code>Makefile</code>, <code>package.json</code>, <code>justfile</code> and <code>pyproject.toml</code>. <code>Enter</code> runs a task and shows the output under the list. <code>/</code> filters. In the plain prompt, <code>tasks NAME</code> runs and <code>tasks -n NAME</code> prints the command.</p>
+<p><img alt="The tasks program" src="assets/screens/tasks.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>tasks
+</code></pre></div>
+<h3 id="programs-snip">snip, archives and replace<a class="headerlink" href="#programs-snip" title="Permanent link">&para;</a></h3>
+<p><code>snip</code> saves a command under a name. Use <code>{slot}</code> for values you give later. <code>zip</code>, <code>unzip</code> and <code>tar</code> fill the gap on systems that lack them, and refuse unsafe names when unpacking. <code>replace</code> changes text in many files and only writes with <code>--apply</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>snip add up "git pull &amp;&amp; git push {remote}"
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>snip up origin
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>zip out.zip src notes.txt
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>tar -czf out.tar.gz src
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>replace oldName newName -g '*.py'
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>replace oldName newName -g '*.py' --apply
+</code></pre></div>
+<p>The simulator also does DHCP (<code>ip dhcp pool</code> on a router, <code>ip dhcp</code> on a PC) and access lists (<code>access-list 100 deny icmp host A host B</code> with <code>ip access-group 100 in</code>). A denied ping shows <code>U</code> and <code>show access-lists</code> counts the matches. Six labs ship with it, including DHCP and access lists.</p>
+<p><img alt="Device icons" src="assets/screens/sim-icons.png" /></p>
+<p><img alt="The access list lab" src="assets/screens/sim-acl.png" /></p>
+<h3 id="programs-procs">Process panel<a class="headerlink" href="#programs-procs" title="Permanent link">&para;</a></h3>
+<p>Press <code>Ctrl+P</code>. The panel shows a CPU and memory graph. <code>/</code> filters by name or pid, <code>s</code> sorts, <code>x</code> stops and <code>X</code> force kills after a question.</p>
+<p><img alt="The process panel" src="assets/screens/procs.png" /></p>
+<h3 id="programs-docker">docker<a class="headerlink" href="#programs-docker" title="Permanent link">&para;</a></h3>
+<p>Type <code>docker</code> with no words for a panel of containers and images. <code>s</code> starts, <code>x</code> stops, <code>t</code> restarts, <code>d</code> removes after a question and <code>Enter</code> shows logs. Docker with words runs the normal command.</p>
+<p><img alt="The docker panel" src="assets/screens/docker.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>docker
+</code></pre></div>
+<h3 id="programs-dotenv">dotenv and update<a class="headerlink" href="#programs-dotenv" title="Permanent link">&para;</a></h3>
+<p><code>dotenv</code> lists the keys of a <code>.env</code> file and hides secret values until you add <code>--show</code>. <code>load</code> exports the keys into the shell and <code>check</code> compares with <code>.env.example</code>. <code>update</code> checks PyPI and prints the upgrade command for your install.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>dotenv
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>dotenv check
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>dotenv load
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>update
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>update --run
+</code></pre></div>
+<h3 id="programs-commands">z and net<a class="headerlink" href="#programs-commands" title="Permanent link">&para;</a></h3>
+<p><code>z</code> jumps to folders you used before. <code>z web</code> goes to the best folder with "web" in its path, and <code>z</code> alone lists the top ones. <code>net</code> checks the network: <code>net ip</code>, <code>net dns NAME</code>, <code>net ping HOST</code>, <code>net port HOST PORT</code>, <code>net scan HOST</code>, <code>net cert HOST</code> and <code>net wait HOST PORT</code>. <code>net ping</code> uses TCP, so it needs no admin rights.</p>
+<p>Typing <code>json</code>, <code>play</code> or <code>timer</code> with no screen open them. Inside the screen these names replace system commands of the same name, such as SoX <code>play</code>. Use <code>command play</code> or the full path to reach those.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="./tui.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Full-screen app">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Full-screen app
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="./plugins.html" class="md-footer__link md-footer__link--next" aria-label="Next: Plugins">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Plugins
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":".","features":["content.code.copy","content.tabs.link","navigation.footer","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"./assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="./assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
+      
+    
+  </body>
+</html>
