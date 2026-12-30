@@ -1,9 +1,9 @@
 [project]
-site_name = "myshell"
+site_name = "myshell_docs"
 site_description = "A Unix-style shell written in Python. Runs the same on Linux, macOS and Windows."
-site_url = "https://ashqeela.github.io/myshell/"
-repo_url = "https://github.com/ASHQEELA/myshell"
-repo_name = "ASHQEELA/myshell"
+site_url = "https://ashqeela.github.io/myshell_docs/"
+repo_url = "https://github.com/ASHQEELA/myshell_docs"
+repo_name = "ASHQEELA/myshell_docs"
 use_directory_urls = false
 nav = [
   { "Home" = "index.md" },
