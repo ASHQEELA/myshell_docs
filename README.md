@@ -1,9 +1,9 @@
 # myshell docs
 
-Source for the myshell documentation site, written for Zensical.
+Documentation for [myshell](https://github.com/ASHQEELA/myshell), a Unix-style shell written in Python that runs on Linux, macOS and Windows.
 
-    pip install zensical
-    zensical serve     # preview at http://localhost:8000
-    zensical build     # writes the site folder
+**Read the docs:** https://ashqeela.github.io/myshell_docs/
 
-Pages are Markdown files in docs. The menu is the nav list in zensical.toml.
+## License
+
+Free to use, modify and share. Selling is not permitted. See [LICENSE](LICENSE).
